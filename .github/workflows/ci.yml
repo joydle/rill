@@ -8,11 +8,31 @@ on:
 
 jobs:
   build-and-test:
-    name: Build and Test
-    runs-on: macos-latest
+    name: Build and Test (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The runner image's default Xcode.
+          - name: default Xcode
+            runner: macos-latest
+            xcode: ''
+          # The newest Xcode, so new SDK names that clash with Rill's (as
+          # `SwiftUI.Document` did in the iOS 26 / macOS 26 SDKs) fail here
+          # before a release.
+          - name: newest Xcode
+            runner: macos-26
+            xcode: latest-stable
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Select Xcode
+        if: matrix.xcode != ''
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: ${{ matrix.xcode }}
 
       - name: Swift version
         run: swift --version
@@ -22,3 +42,32 @@ jobs:
 
       - name: Test
         run: swift test
+
+  ios-simulator:
+    name: iOS Simulator (newest Xcode)
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Pick a simulator
+        # The first iPhone on the newest available iOS runtime.
+        run: |
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          def version(runtime):
+              return [int(p) for p in runtime.rsplit("iOS-", 1)[1].split("-")]
+          ios = sorted((r for r in devices if ".iOS-" in r), key=version, reverse=True)
+          print(next(d["udid"] for r in ios for d in devices[r] if d["name"].startswith("iPhone")))
+          ')
+          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl list devices | grep "$UDID"
+
+      - name: Test
+        run: xcodebuild test -scheme Rill-Package -destination "id=$SIM_UDID"

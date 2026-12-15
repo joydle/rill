@@ -174,11 +174,11 @@ Add Rill to your `Package.swift` dependencies:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/joydle/rill.git", from: "1.0.0"),
+    .package(url: "https://github.com/joydle/rill.git", from: "1.1.0"),
 ]
 ```
 
-Rill is at `1.0.0` and the public API follows [Semantic Versioning](https://semver.org).
+Rill is at `1.1.0` and the public API follows [Semantic Versioning](https://semver.org).
 Requires Xcode 16+ (Swift 6.0), iOS 18+, macOS 15+.
 
 Then depend on `RillUI` from your target. `RillUI` re-exports `RillAnalytics` and

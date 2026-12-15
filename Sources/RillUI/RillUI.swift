@@ -2,10 +2,11 @@
 // the documented rendering + analytics surface: `MarkdownAnalytics`,
 // `ParseMetrics`, `RenderMetrics`, `MarkdownInteraction`, and the sinks come from
 // RillAnalytics; the math model from RillMath. RillCore is intentionally NOT
-// re-exported: its `Image`/`List`/`Table`/`Link`/`Alert` model types collide with
-// SwiftUI's, so consumers that touch the parsed `Document` AST directly should
-// `import RillCore` explicitly (and use its `InlineImage`/`MarkdownList`/… aliases
-// to disambiguate).
+// re-exported: its `Document`/`Image`/`List`/`Table`/`Link`/`Alert` model types
+// collide with SwiftUI's (`SwiftUI.Document` since the iOS 26 / macOS 26 SDKs), so
+// consumers that touch the parsed AST directly should `import RillCore`
+// explicitly (and use its `MarkdownDocument`/`InlineImage`/`MarkdownList`/…
+// aliases to disambiguate).
 @_exported import RillAnalytics
 @_exported import RillMath
 
@@ -17,5 +18,5 @@
 /// SwiftUI or UIKit.
 public enum RillUI: Sendable {
     /// The semantic version of the Rill package.
-    public static let version = "1.0.0"
+    public static let version = "1.1.0"
 }
