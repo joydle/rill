@@ -14,3 +14,9 @@ public struct Document: Sendable, Hashable {
         self.blocks = blocks
     }
 }
+
+/// Alias to disambiguate from `SwiftUI.Document` (iOS 26 / macOS 26 SDKs and
+/// later) when both modules are imported. `RillCore.Document` does not work as
+/// a qualifier, because `RillCore` resolves to the ``RillCore`` namespace enum
+/// rather than the module; use this alias instead.
+public typealias MarkdownDocument = Document

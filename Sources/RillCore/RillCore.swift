@@ -5,5 +5,5 @@
 /// or UIKit; that boundary is enforced by ``LayeringGuardTests``.
 public enum RillCore: Sendable {
     /// The semantic version of the Rill package.
-    public static let version = "1.0.0"
+    public static let version = "1.1.0"
 }

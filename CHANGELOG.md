@@ -5,6 +5,39 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-15
+
+Builds with the iOS 26 / macOS 26 SDKs and later. No behaviour changes. This
+is a minor release rather than a patch because it adds one public API, the
+`MarkdownDocument` alias.
+
+### Fixed
+
+- **Build failure with the iOS 26 / macOS 26 SDKs.** SwiftUI in those SDKs
+  declares its own `Document` type, so `RillUI` failed to compile with
+  `'Document' is ambiguous for type lookup in this context` (in
+  `DocumentView.swift` and `MarkdownView.swift`). RillUI now refers to the AST
+  root through the new `MarkdownDocument` alias.
+
+### Added
+
+- `MarkdownDocument`, a `RillCore` type alias for `Document`, matching the
+  existing `MarkdownList`/`MarkdownTable`/`MarkdownAlert`/`InlineImage`/
+  `InlineLink` aliases. Use it in files that import both SwiftUI and RillCore.
+  (`RillCore.Document` does not work as a qualifier there, because `RillCore`
+  names the namespace enum, not the module.) `DocumentView.init(_:)` and
+  `MarkdownView.parse(_:)` are spelled with the alias; it is the same type, so
+  existing callers are unaffected.
+- `SDKNameClashTests`: a compile-time guard that names every public Rill type
+  in a file importing SwiftUI, so a future SDK clash fails the test build.
+- CI runs `swift build`/`swift test` on the newest stable Xcode as well as the
+  runner default, and the full test suite on the newest iOS simulator.
+
+### Changed
+
+- `RillCore.version`, `RillUI.version`, `RillMath.version` and
+  `RillAnalytics.version` report `1.1.0`.
+
 ## [1.0.0] - 2026-09-10
 
 Initial public release: a dependency-free incremental streaming Markdown
@@ -91,4 +124,5 @@ public API is stable under SemVer from this release.
   with `microsoft/SwiftStreamingMarkdown`, and `docs/ARCHITECTURE.md` — how the
   streaming engine works internally.
 
+[1.1.0]: https://github.com/joydle/rill/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/joydle/rill/releases/tag/v1.0.0

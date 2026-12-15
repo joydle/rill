@@ -14,7 +14,7 @@ import RillAnalytics
 /// parser.
 public struct DocumentView: View {
     /// The document to render.
-    private let document: Document
+    private let document: MarkdownDocument
 
     /// The shared theme/config/analytics environment threaded to every block.
     private let context: BlockRenderContext
@@ -28,7 +28,7 @@ public struct DocumentView: View {
     ///   - analytics: The analytics sink for interaction and render events.
     ///     Defaults to ``NoopAnalytics``.
     public init(
-        _ document: Document,
+        _ document: MarkdownDocument,
         theme: RillTheme = .default,
         config: RenderConfig = .default,
         analytics: any MarkdownAnalytics = NoopAnalytics()

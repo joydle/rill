@@ -16,7 +16,7 @@ import RillAnalytics
 public struct MarkdownView: View {
 
     /// The document parsed once from the input string.
-    private let document: Document
+    private let document: MarkdownDocument
 
     /// The visual theme threaded to the underlying ``DocumentView``.
     private let theme: RillTheme
@@ -59,7 +59,7 @@ public struct MarkdownView: View {
     /// building a view, and to guarantee static and streaming parses agree.
     /// - Parameter markdown: The complete Markdown text.
     /// - Returns: The parsed ``Document``.
-    public static func parse(_ markdown: String) -> Document {
+    public static func parse(_ markdown: String) -> MarkdownDocument {
         let parser = IncrementalParser()
         parser.consume(snapshot: markdown)
         return parser.document
